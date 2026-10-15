@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { CallId } from '@deepseek-ai/dsh-llm'
+import { ToolCallId } from '@deepseek-ai/dsh-llm'
 import Storage from '@deepseek-ai/dsh-storage'
 import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
 import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
@@ -15,7 +15,7 @@ const signal = new AbortController().signal
 const testAgent = { id: 'agent-1' } as never
 
 function execution(name: string, overrides: Partial<ToolExecution> = {}): ToolExecution {
-  const callId = CallId(`call-${name}`)
+  const callId = ToolCallId(`call-${name}`)
   return {
     token: Symbol(name) as ToolExecutionToken,
     callId,
