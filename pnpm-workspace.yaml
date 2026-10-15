@@ -13,6 +13,10 @@ packages:
 # plugin). esbuild's postinstall is approved so vitest/tsdown work reliably.
 allowBuilds:
   '@google/genai': false
+  # Optional Squirrel.Windows helper that electron-builder pulls in through
+  # apps/desktop. Its install script only selects a bundled 7-Zip executable,
+  # desktop ships Windows through NSIS, and this plugin never touches it.
+  electron-winstaller: false
   esbuild: true
   koffi: false
   node-pty: false
