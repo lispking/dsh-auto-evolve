@@ -14,11 +14,21 @@ import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import { BlockAssembler } from '@deepseek-ai/dsh-llm'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import type { ContextFormed } from '@deepseek-ai/dsh-llm'
 import { proposalSchema } from './operators.ts'
 import type { Proposal } from './operators.ts'
 import type { GenomeAsset, ObservationRecord } from '../storage/spec.ts'
 import { autoStrategy, strategyPrompt } from './strategies.ts'
 import type { ProposalStrategy } from './strategies.ts'
+
+// dsh 0.2 dropped the shared catch-all `plugin` message source; every producer
+// declares its own `kind` in its own module instead.
+declare module '@deepseek-ai/dsh-llm' {
+  interface MessageSourceMap {
+    /** Synthetic user message this plugin sends to the proposal model. */
+    'self-evolve': { kind: 'self-evolve' } & ContextFormed
+  }
+}
 
 /** Options controlling one proposal run. */
 export interface ProposalOptions {
@@ -123,7 +133,7 @@ export async function generateProposal(
     messages: [
       createUserMessage({
         content: [{ type: 'text', text: userText.slice(0, options.maxPromptChars) }],
-        source: { kind: 'plugin', plugin: 'self-evolve' },
+        source: { kind: 'self-evolve' },
       }),
     ],
   })
