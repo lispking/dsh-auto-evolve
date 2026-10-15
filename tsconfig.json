@@ -6,7 +6,10 @@
     "declaration": true,
     "sourceMap": true,
     "declarationMap": true,
-    "incremental": true,
+    // Deliberately NOT incremental: a cached .tsbuildinfo does not invalidate
+    // when only dependency type declarations change — exactly what a dsh
+    // upgrade does — so `tsc` would report a false pass and tsdown would
+    // bundle a stale lib/types/. This project is small enough to check fully.
     "skipLibCheck": true,
     "esModuleInterop": true,
     "allowImportingTsExtensions": true,
